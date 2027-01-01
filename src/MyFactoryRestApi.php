@@ -12,6 +12,8 @@ class MyFactoryRestApi extends BaseApi
 	];
 	protected int $pageOffset = 0;
 	protected int $perPage = 5000;
+	// myfactory antwortet zeitweise auf gültige Endpunkte mit 404, dieselbe Anfrage klappt beim nächsten Versuch.
+	protected array $retryStatusCodes = [404, 408, 425, 429];
 
 	public function __construct() 
 	{
